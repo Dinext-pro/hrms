@@ -1,6 +1,6 @@
-"""Install HRMS on the Frappe and ERPNext 15.123.0 pair and, when asked, run one Cypress spec.
+"""Install HRMS on the Frappe and ERPNext 15.123.1 pair and, when asked, run one Cypress spec.
 
-Frappe and ERPNext come from accepted immutable 15.123.0 snapshots. This does not touch a
+Frappe and ERPNext come from accepted immutable 15.123.1 snapshots. This does not touch a
 running site. Compatibility acceptance stops after migrate, build and ping.
 Cypress acceptance then completes setup and runs the upstream Frappe awesome-bar spec.
 """
@@ -41,8 +41,8 @@ def fetch_repo(repo, ref, name):
     return destination
 
 
-frappe_source = fetch_repo("Dinext-pro/dinext_platform", "de9b663eb808e8ffbe7d38a0a3233a45745831a6", "frappe")
-erpnext_source = fetch_repo("Dinext-pro/dinext_erp", "548e80297397ba5d3ca4fb111a923fe784a37f4e", "erpnext")
+frappe_source = fetch_repo("Dinext-pro/dinext_platform", "ab9c6d4cafee0127a051161040bb6a3a1afc37a7", "frappe")
+erpnext_source = fetch_repo("Dinext-pro/dinext_erp", "22ba0e53e4c22f772f112ee405bef074d6320146", "erpnext")
 run("git", "update-ref", "refs/heads/dinext-ci-input", "HEAD", cwd=frappe_source)
 if bench.exists():
     raise SystemExit("Each acceptance run requires a fresh bench")
@@ -90,11 +90,11 @@ version = subprocess.run(
     ["bench", "version"], cwd=bench, check=True, text=True, capture_output=True, timeout=120,
 )
 print(version.stdout, flush=True)
-if version.stdout.count("15.123.0") < 2 or "15.64.5" not in version.stdout:
-    raise SystemExit("Expected Frappe 15.123.0, ERPNext 15.123.0 and HRMS 15.64.5")
+if version.stdout.count("15.123.1") < 2 or "15.64.6" not in version.stdout:
+    raise SystemExit("Expected Frappe 15.123.1, ERPNext 15.123.1 and HRMS 15.64.6")
 
 if role == "compatibility":
-    print("HRMS installed on the 15.123.0 pair; migrate and build passed.", flush=True)
+    print("HRMS installed on the 15.123.1 pair; migrate and build passed.", flush=True)
     sys.exit(0)
 
 setup_args = {
